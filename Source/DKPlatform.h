@@ -277,6 +277,9 @@ DK_API DKStringRef __DKStringGetConstantString( const char * str, bool insert );
 // for other architectures/compilers.
 typedef intptr_t  DKIndex;
 
+#define DKIndexMin  INTPTR_MIN
+#define DKIndexMax  INTPTR_MAX
+
 enum
 {
     DKNotFound = -1,
