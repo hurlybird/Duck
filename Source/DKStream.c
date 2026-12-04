@@ -819,16 +819,19 @@ DKStringRef DKGets( DKStreamRef _self )
     DKMutableStringRef s = DKMutableString();
     
     char ch[2] = { '\0', '\0' };
-    
+    bool eof = true;
+
     while( stream->read( _self, ch, 1, 1 ) == 1 )
     {
+        eof = false;
+
         if( ch[0] == '\n' )
             break;
         
         DKStringAppendCString( s, ch );
     }
     
-    return s;
+    return eof ? NULL : s;
 }
 
 
